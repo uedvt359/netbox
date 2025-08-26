@@ -858,7 +858,7 @@ class Interface(ModularComponentModel, BaseInterface, CabledObjectModel, PathEnd
             raise ValidationError({'parent': _("An interface cannot be its own parent.")})
 
         # A physical interface cannot have a parent interface
-        if self.type != InterfaceTypeChoices.TYPE_VIRTUAL and self.parent is not None:
+        if self.type not in PARENTABLE_IFACE_TYPES and self.parent is not None:
             raise ValidationError({'parent': _("Only virtual interfaces may be assigned to a parent interface.")})
 
         # An interface's parent must belong to the same device or virtual chassis

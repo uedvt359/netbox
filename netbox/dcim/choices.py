@@ -1025,6 +1025,7 @@ class InterfaceTypeChoices(ChoiceSet):
 
     # Other
     TYPE_OTHER = 'other'
+    TYPE_PARTITION = 'partition'
 
     CHOICES = (
         (
@@ -1232,6 +1233,7 @@ class InterfaceTypeChoices(ChoiceSet):
             _('Other'),
             (
                 (TYPE_OTHER, _('Other')),
+                (TYPE_PARTITION, _('Partition')),
             )
         ),
     )
